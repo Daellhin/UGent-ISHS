@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../T flip flop.srcs/sources_1/new/TFlipFlop.vhd" \
+"../../../../T flip flop.srcs/sim_1/new/TFlipFlopTestbench.vhd" \
+
+# Do not sort compile order
+nosort
