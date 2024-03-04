@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../calc_ones.srcs/sources_1/new/calc_ones_function.vhd" \
+"../../../../calc_ones.srcs/sim_1/imports/testbench/calc_ones_function_tb.vhd" \
+
+# Do not sort compile order
+nosort
