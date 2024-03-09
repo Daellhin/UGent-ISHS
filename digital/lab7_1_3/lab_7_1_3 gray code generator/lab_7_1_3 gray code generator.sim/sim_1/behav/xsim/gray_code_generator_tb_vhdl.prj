@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../lab_7_1_3 gray code generator.srcs/sources_1/new/gray_code_generator.vhd" \
+"../../../../lab_7_1_3 gray code generator.srcs/sim_1/imports/new/gray_code_generator_tb.vhd" \
+
+# Do not sort compile order
+nosort
