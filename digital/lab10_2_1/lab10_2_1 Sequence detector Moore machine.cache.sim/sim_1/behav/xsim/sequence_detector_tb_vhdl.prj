@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../lab10_2_1 Sequence detector Moore machine.cache.srcs/sources_1/new/sequence_detector.vhd" \
+"../../../../lab10_2_1 Sequence detector Moore machine.cache.srcs/sim_1/new/sequence_detector_tb.vhd" \
+
+# Do not sort compile order
+nosort
