@@ -29,7 +29,6 @@
 *.tcl
 *.vdi
 *.vds
-*.xpr
 *.db
 *.c
 *.sdf
