@@ -10,24 +10,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="890.500 ns"></ZoomStartTime>
-      <ZoomEndTime time="1,021.901 ns"></ZoomEndTime>
-      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
+      <ZoomStartTime time="30.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="162.901 ns"></ZoomEndTime>
+      <Cursor1Time time="60.000 ns"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="150"></NameColumnWidth>
+      <NameColumnWidth column_width="135"></NameColumnWidth>
       <ValueColumnWidth column_width="72"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="9" />
-   <wvobject fp_name="/binaire_multiplier_tb/a" type="array">
-      <obj_property name="ElementShortName">a[3:0]</obj_property>
-      <obj_property name="ObjectShortName">a[3:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/binaire_multiplier_tb/b" type="array">
-      <obj_property name="ElementShortName">b[3:0]</obj_property>
-      <obj_property name="ObjectShortName">b[3:0]</obj_property>
-      <obj_property name="isExpanded"></obj_property>
-   </wvobject>
+   <WVObjectSize size="7" />
    <wvobject fp_name="/binaire_multiplier_tb/clk" type="logic">
       <obj_property name="ElementShortName">clk</obj_property>
       <obj_property name="ObjectShortName">clk</obj_property>
@@ -36,25 +27,28 @@
       <obj_property name="ElementShortName">start</obj_property>
       <obj_property name="ObjectShortName">start</obj_property>
    </wvobject>
+   <wvobject fp_name="/binaire_multiplier_tb/a" type="array">
+      <obj_property name="ElementShortName">a[3:0]</obj_property>
+      <obj_property name="ObjectShortName">a[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/binaire_multiplier_tb/b" type="array">
+      <obj_property name="ElementShortName">b[3:0]</obj_property>
+      <obj_property name="ObjectShortName">b[3:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/binaire_multiplier_tb/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
+   </wvobject>
    <wvobject fp_name="/binaire_multiplier_tb/data_out" type="array">
       <obj_property name="ElementShortName">data_out[7:0]</obj_property>
       <obj_property name="ObjectShortName">data_out[7:0]</obj_property>
       <obj_property name="isExpanded"></obj_property>
+      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
    </wvobject>
    <wvobject fp_name="/binaire_multiplier_tb/multiplier/state" type="other">
       <obj_property name="ElementShortName">state</obj_property>
       <obj_property name="ObjectShortName">state</obj_property>
-   </wvobject>
-   <wvobject fp_name="/binaire_multiplier_tb/multiplier/count" type="other">
-      <obj_property name="ElementShortName">count</obj_property>
-      <obj_property name="ObjectShortName">count</obj_property>
-   </wvobject>
-   <wvobject fp_name="/binaire_multiplier_tb/multiplier/sum" type="array">
-      <obj_property name="ElementShortName">sum[3:0]</obj_property>
-      <obj_property name="ObjectShortName">sum[3:0]</obj_property>
-   </wvobject>
-   <wvobject fp_name="/binaire_multiplier_tb/multiplier/b_i" type="array">
-      <obj_property name="ElementShortName">b_i[3:0]</obj_property>
-      <obj_property name="ObjectShortName">b_i[3:0]</obj_property>
    </wvobject>
 </wave_config>
