@@ -36,3 +36,5 @@
 *.sdb
 *.rtti
 *\__synthesis_is_complete__
+vivado_pid*.zip
+vivado_pid*.str
