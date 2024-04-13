@@ -10,7 +10,9 @@ entity calc_ones_function is
 end calc_ones_function;
 
 architecture Behavioral of calc_ones_function is
-    function calc_ones(ain : STD_LOGIC_VECTOR (7 downto 0))
+    function calc_ones(
+        ain : STD_LOGIC_VECTOR (7 downto 0)
+    )
     return STD_LOGIC_VECTOR is
          variable count : unsigned(2 downto 0) := "000";
     begin
