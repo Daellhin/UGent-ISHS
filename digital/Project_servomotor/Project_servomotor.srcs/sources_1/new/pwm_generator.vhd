@@ -12,7 +12,7 @@ architecture Behavioral of pwm_generator is
     constant offset: integer := 637;
 
     type state_type is (T0,T1);
-    signal state, next_state: state_type;
+    signal state, next_state: state_type := T0;
     -- count register, and signals
     signal countREG: integer;
     signal increase_count: std_logic;
