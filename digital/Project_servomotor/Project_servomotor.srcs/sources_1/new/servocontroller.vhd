@@ -19,7 +19,7 @@ begin
     );
 
     PWM_GENERATOR: entity work.pwm_generator port map(
-        clk, servo_clk, data, q
+        servo_clk, data, q
     );
 
 end Behavioral;
