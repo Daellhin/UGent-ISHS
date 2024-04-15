@@ -18,10 +18,10 @@ begin
     process 
     begin
         loop
-            servo_clk <= '0';
-            wait for 1960ns;
             servo_clk <= '1';
-            wait for 1960ns;
+            wait for 980 ns; -- 1960/2
+            servo_clk <= '0';
+            wait for 980 ns;
         end loop;
     end process;
 
