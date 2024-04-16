@@ -16,14 +16,16 @@ architecture Behavioral of arithmetic is
     signal integer_g: integer;
     signal integer_h: integer;
     
-    signal unsigned_a: unsigned;
-    signal unsigned_b: unsigned;
-    signal unsigned_c: unsigned;
-    signal unsigned_d: unsigned;
-    signal unsigned_e: unsigned;
-    signal unsigned_f: unsigned;
-    signal unsigned_g: unsigned;
-    signal unsigned_h: unsigned;
+    signal unsigned_a: unsigned(3 downto 0);
+    signal unsigned_b: unsigned(3 downto 0);
+    signal unsigned_c: unsigned(3 downto 0);
+    signal unsigned_d: unsigned(3 downto 0);
+    --signal unsigned_e: unsigned(3 downto 0);
+    signal unsigned_f: unsigned(3 downto 0);
+    signal unsigned_g: unsigned(3 downto 0);
+    signal unsigned_h: unsigned(3 downto 0);
+    
+    signal a: signed(3 downto 0) := "1110";
 begin
     integer_a <= 2+2;
     integer_b <= 2-2;
@@ -34,11 +36,11 @@ begin
     integer_g <= 15 rem 4;
     integer_h <= abs(-2);
     
-    unsigned_a <= "10"+"10";
-    unsigned_b <= "10"-"10";
+    unsigned_a <= "0010"+"0010";
+    unsigned_b <= "0010"-"0010";
     unsigned_c <= "10"*"10";
-    unsigned_d <= "10"/"10";
-    unsigned_e <= power("01", 1);
-    unsigned_f <= "1111" mod "100";
-    unsigned_g <= "1111" rem "100";
+    unsigned_d <= "0010"/"0010";
+    unsigned_f <= "1111" mod "0100";
+    unsigned_g <= "1111" rem "0100";
+    
 end Behavioral;
