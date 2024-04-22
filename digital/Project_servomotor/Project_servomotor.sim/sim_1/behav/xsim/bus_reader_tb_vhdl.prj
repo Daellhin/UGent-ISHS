@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../Project_servomotor.srcs/sources_1/new/bus_reader.vhd" \
+"../../../../Project_servomotor.srcs/sim_1/new/bus_reader_tb.vhd" \
+
+# Do not sort compile order
+nosort
