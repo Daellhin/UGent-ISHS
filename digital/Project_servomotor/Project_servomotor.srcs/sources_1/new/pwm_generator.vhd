@@ -3,13 +3,16 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.numeric_std.all;
 
 entity pwm_generator is
+    Generic (
+            width: positive := 8);
     Port ( servo_clk : in STD_LOGIC;
-           data : in STD_LOGIC_VECTOR (7 downto 0);
+           data : in STD_LOGIC_VECTOR (width-1 downto 0);
            q : out STD_LOGIC);
 end pwm_generator;
 
 architecture Behavioral of pwm_generator is
     constant offset: integer := 637;
+    constant period: integer := 10201;
 
     type state_type is (T0,T1);
     signal state, next_state: state_type := T0;
@@ -18,7 +21,7 @@ architecture Behavioral of pwm_generator is
     signal increase_count: std_logic;
     signal reset_count: std_logic;
     -- data register, and signals
-    signal dataREG : std_logic_vector(7 downto 0);
+    signal dataREG : std_logic_vector(width-1 downto 0);
     signal read_data: std_logic;
 begin
     sync: process(servo_clk)
