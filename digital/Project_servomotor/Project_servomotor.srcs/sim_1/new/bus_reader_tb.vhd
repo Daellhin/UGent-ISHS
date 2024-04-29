@@ -1,5 +1,6 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+use ieee.numeric_std.all;
 
 entity bus_reader_tb is
 end bus_reader_tb;
@@ -26,8 +27,8 @@ begin
     begin
         clk <= '0';
         loop
-            clk <= not clk;
-            wait for 10 ms; 
+            wait for 10 ms;
+            clk <= not clk; 
         end loop;
     end process;
 
@@ -50,4 +51,15 @@ begin
         rst <= '0';
         wait for 20 ms;
     end process;
+
+
+    data_check: process (data,address_data_bus)
+        begin
+        if data = address_data_bus then
+            report "Data matches expected output: " & integer'image(to_integer(unsigned(data)));
+        else 
+            report "Data differs from expected output: " & integer'image(to_integer(unsigned(data)));
+        end if;
+    end process;
+
 end Behavioral;

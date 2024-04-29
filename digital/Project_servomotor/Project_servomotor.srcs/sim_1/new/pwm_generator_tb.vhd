@@ -11,7 +11,7 @@ architecture Behavioral of pwm_generator_tb is
     signal q : STD_LOGIC;
 
 begin
-     pwm_generator: entity work.pwm_generator port map(
+    pwm_generator: entity work.pwm_generator port map(
         servo_clk, data, q
     );
 
