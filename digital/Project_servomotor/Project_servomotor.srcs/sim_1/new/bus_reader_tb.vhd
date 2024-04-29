@@ -14,7 +14,7 @@ architecture Behavioral of bus_reader_tb is
     signal done: STD_LOGIC;
 
 begin
-    bus_reader: entity work.bus_reader port map(
+    bus_reader: entity work.bus_reader port map( -- explicit
         clk => clk, 
         rst => rst, -- rst
         set => set, -- servo_set
