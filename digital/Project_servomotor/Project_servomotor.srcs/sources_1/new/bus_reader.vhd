@@ -47,23 +47,23 @@ begin
             when T0 => 
                 if set = '1' then
                     next_state <= T1;
+                    read_adress <= '1';
+                    reset_done <= '1';
                 else
                     next_state <= T0;
                 end if;
              when T1 =>
                 if set = '1' and (adressREG = own_adress or adressREG = broadcast) then
                     next_state <= T2;
+                    read_data <= '1';
                 else
                     next_state <= T0;
                 end if;  
-                read_adress <= '1';
-                reset_done <= '1';
              when T2 =>
                 next_state <= T3;
-                read_data <= '1';
+                set_done <= '1';
              when T3 =>
                 next_state <= T0;
-                set_done <= '1';
          end case;
     end process;
     

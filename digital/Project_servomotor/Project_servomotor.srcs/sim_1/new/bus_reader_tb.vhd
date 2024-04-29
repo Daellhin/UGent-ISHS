@@ -25,7 +25,7 @@ begin
 
     process 
     begin
-        clk <= '0';
+        clk <= '1';
         loop
             wait for 10 ms;
             clk <= not clk; 
@@ -34,7 +34,10 @@ begin
 
     process
     begin
-        wait for 10 ms;  -- Wait for initial stabilization   
+        rst <= '0';
+        set <= '0';
+        address_data_bus <= (others => '0');
+        wait for 20.01 ms;  -- Extra 0.1ms, anders word bus data als adress gelezen
 
         -- Test: -30 graden
         address_data_bus <= "00000001";
@@ -43,6 +46,7 @@ begin
         address_data_bus <= "01010101"; --85
         wait for 20 ms;
         set <= '0';
+        wait for 20 ms;
         wait for 20 ms;
 
         -- Reset
