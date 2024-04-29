@@ -12,7 +12,6 @@ architecture Behavioral of bus_reader_tb is
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
     signal data: STD_LOGIC_VECTOR (7 downto 0); 
     signal done: STD_LOGIC;
-
 begin
     bus_reader: entity work.bus_reader port map( -- explicit
         clk => clk, 
@@ -23,7 +22,7 @@ begin
         done => done -- servo_done
     );
 
-    process 
+    process
     begin
         clk <= '1';
         loop

@@ -14,8 +14,9 @@ package body utils_package is
     begin
         loop
             clk <= '1';
-            wait for period;
+            wait for period / 2;
             clk <= '0';
+            wait for period / 2;
         end loop;
     end generate_clk;
 end package body utils_package;
