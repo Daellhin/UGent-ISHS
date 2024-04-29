@@ -1,8 +1,9 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+library xil_defaultlib;
+use xil_defaultlib.utils_package.all;
 
 entity pwm_generator_tb is
---  Port ( );
 end pwm_generator_tb;
 
 architecture Behavioral of pwm_generator_tb is
@@ -10,24 +11,16 @@ architecture Behavioral of pwm_generator_tb is
     signal data : STD_LOGIC_VECTOR (7 downto 0);
     signal q : STD_LOGIC; -- PWM
 
-    constant wait_period : time := 980 ns; -- 1960/2
-
+    constant clk_period : time := 1960ns;
 begin
     pwm_generator: entity work.pwm_generator port map(
         servo_clk, data, q -- implicit
     );
 
-    process 
-    begin
-    -- Clock process
-        loop
-            servo_clk <= '1';
-            wait for 980 ns; 
-            servo_clk <= '0';
-            wait for wait_period;
-        end loop;
-    end process;
-
+    -- Clock process(from utils_package)
+    generate_clk(servo_clk, clk_period);
+    
+    -- Test process
     process
     begin
         loop
