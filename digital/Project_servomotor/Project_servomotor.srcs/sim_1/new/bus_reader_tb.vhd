@@ -12,8 +12,39 @@ architecture Behavioral of bus_reader_tb is
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
     signal data: STD_LOGIC_VECTOR (7 downto 0); 
     signal done: STD_LOGIC;
+<<<<<<< Updated upstream
+=======
+
+-- Test Case
+     procedure ApplyTestCase(constant address_data_bus_value : in std_logic_vector(7 downto 0);
+                             constant set_value : in std_logic;
+                             constant rst_value : in std_logic;
+                             signal address_data_bus: out STD_LOGIC_VECTOR (7 downto 0);
+                             signal set: out STD_LOGIC;
+                             signal rst: out STD_LOGIC) is
+    begin
+        address_data_bus <= address_data_bus_value;
+        set <= set_value;
+        rst <= rst_value;
+        wait for 20 ms;
+    end procedure;
+    
+
+-- Component declaration
+    component bus_reader
+        port (
+            clk : in std_logic;
+            rst : in std_logic;
+            set : in std_logic;
+            address_data_bus : in std_logic_vector (7 downto 0);
+            data : out std_logic_vector (7 downto 0);
+            done : out std_logic
+        );
+    end component;
+
+>>>>>>> Stashed changes
 begin
-    bus_reader: entity work.bus_reader port map( -- explicit
+    bus_reader_inst: bus_reader port map( -- explicit
         clk => clk, 
         rst => rst, -- rst
         set => set, -- servo_set
@@ -38,21 +69,34 @@ begin
         address_data_bus <= (others => '0');
         wait for 20.01 ms;  -- Extra 0.1ms, anders word bus data als adress gelezen
 
-        -- Test: -30 graden
-        address_data_bus <= "00000001";
-        set <= '1';
-        wait for 20 ms;
-        address_data_bus <= "01010101"; --85
-        wait for 20 ms;
-        set <= '0';
-        wait for 20 ms;
-        wait for 20 ms;
+        -- Test 1
+--        address_data_bus <= "00000001";
+--        set <= '1';
+--        wait for 20 ms;
+--        address_data_bus <= "01010101"; --85 (-30 graden)
+--        wait for 20 ms;
+--        set <= '0';
+--        wait for 20 ms;
+        
+        -- Test 2
+        
 
-        -- Reset
-        rst <= '1';
-        wait for 10 ms;
-        rst <= '0';
-        wait for 20 ms;
+--        -- Reset
+--        rst <= '1';
+--        wait for 10 ms;
+--        rst <= '0';
+--        wait for 20 ms;
+--  end process;
+    
+--    -- Test case execution
+--    process            
+
+        ApplyTestCase("00000001",'1','0', address_data_bus, set, rst);
+        ApplyTestCase("01010101", '1','0', address_data_bus, set, rst);
+        ApplyTestCase("",'0','0', address_data_bus, set, rst);
+        ApplyTestCase("",'0','0', address_data_bus, set, rst);
+        ApplyTestCase("",'0','0', address_data_bus, set, rst);
+        
     end process;
 
 
