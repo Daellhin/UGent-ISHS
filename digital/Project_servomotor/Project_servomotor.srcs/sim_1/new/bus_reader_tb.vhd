@@ -12,11 +12,11 @@ architecture Behavioral of bus_reader_tb is
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
     signal data: STD_LOGIC_VECTOR (7 downto 0); 
     signal done: STD_LOGIC;
-<<<<<<< Updated upstream
-=======
+    signal WhichTest: integer := 0;
+
 
 -- Test Case
-     procedure ApplyTestCase(constant address_data_bus_value : in std_logic_vector(7 downto 0);
+     procedure SetValuesForClockCycle(constant address_data_bus_value : in std_logic_vector(7 downto 0);
                              constant set_value : in std_logic;
                              constant rst_value : in std_logic;
                              signal address_data_bus: out STD_LOGIC_VECTOR (7 downto 0);
@@ -42,7 +42,6 @@ architecture Behavioral of bus_reader_tb is
         );
     end component;
 
->>>>>>> Stashed changes
 begin
     bus_reader_inst: bus_reader port map( -- explicit
         clk => clk, 
@@ -63,39 +62,54 @@ begin
     end process;
 
     process
+
     begin
         rst <= '0';
         set <= '0';
         address_data_bus <= (others => '0');
         wait for 20.01 ms;  -- Extra 0.1ms, anders word bus data als adress gelezen
 
-        -- Test 1
---        address_data_bus <= "00000001";
---        set <= '1';
---        wait for 20 ms;
---        address_data_bus <= "01010101"; --85 (-30 graden)
---        wait for 20 ms;
---        set <= '0';
---        wait for 20 ms;
-        
-        -- Test 2
-        
+        -- Test: Corect operation
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
+        SetValuesForClockCycle("01010101", '1', '0', address_data_bus, set, rst); -- Set data
+        SetValuesForClockCycle("01010101", '0', '0', address_data_bus, set, rst); -- Wait for result
 
---        -- Reset
---        rst <= '1';
---        wait for 10 ms;
---        rst <= '0';
---        wait for 20 ms;
---  end process;
-    
---    -- Test case execution
---    process            
+        -- Test: Do nothing
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000001", '0', '0', address_data_bus, set, rst);  -- Correct adress, no set
+        
+        -- Test: Correct operation
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
+        SetValuesForClockCycle("10000001", '1', '0', address_data_bus, set, rst); -- Set data
+        SetValuesForClockCycle("00000000", '0', '0', address_data_bus, set, rst); -- Wait for result, with empty adressData bus
+        
+        -- Test: Reset
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000000", '0', '1', address_data_bus, set, rst); -- Reset
+        wait for 20ms;
+        
+        -- Test: Correct address with no follow up data
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
+        wait for 60ms;
+        
+        -- Test: Reset
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00000000", '1', '1', address_data_bus, set, rst); -- Reset and set
+        wait for 20ms;
+        
+        -- Test: Wrong adress, do nothing
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("00001000", '1', '0', address_data_bus, set, rst); -- Set wrong address
+        SetValuesForClockCycle("01011001", '1', '0', address_data_bus, set, rst); -- Set data
 
-        ApplyTestCase("00000001",'1','0', address_data_bus, set, rst);
-        ApplyTestCase("01010101", '1','0', address_data_bus, set, rst);
-        ApplyTestCase("",'0','0', address_data_bus, set, rst);
-        ApplyTestCase("",'0','0', address_data_bus, set, rst);
-        ApplyTestCase("",'0','0', address_data_bus, set, rst);
+        -- Test: Broadcast, corect operation
+        WhichTest <= WhichTest + 1;
+        SetValuesForClockCycle("11111111", '1', '0', address_data_bus, set, rst); -- Set broadcast adress
+        SetValuesForClockCycle("10100011", '1', '0', address_data_bus, set, rst); -- Set data
+        
         
     end process;
 
