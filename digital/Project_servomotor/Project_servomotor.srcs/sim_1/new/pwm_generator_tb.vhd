@@ -63,9 +63,7 @@ begin
         read(in_line, data_file);
         wait for 20 ms;
         data <= data_file;
-        --report to_string(data);
     end loop;
-    --report "2";
     file_close(read_file);
     wait;
 end process;

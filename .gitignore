@@ -15,7 +15,6 @@
 *.jou
 *.sh
 *.rpx
-*.txt
 *.wdb
 *.reloc
 *.svtype
@@ -38,3 +37,4 @@
 *\__synthesis_is_complete__
 vivado_pid*.zip
 vivado_pid*.str
+xsim
