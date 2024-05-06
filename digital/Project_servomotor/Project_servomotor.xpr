@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="65" Path="C:/Users/valer/Documents/GitHub/ISHS_2023_2024_team16_lorin_speybrouck_valerie_decloedt/digital/Project_servomotor/Project_servomotor.xpr">
+<Project Product="Vivado" Version="7" Minor="65" Path="C:/xup/ISHS_2023_2024_team16_lorin_speybrouck_valerie_decloedt/digital/Project_servomotor/Project_servomotor.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="9502146dc6b443978763319eafe22132"/>
@@ -141,6 +141,7 @@
       <Filter Type="Srcs"/>
       <File Path="$PSRCDIR/sim_1/new/pwm_generator_tb.vhd">
         <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
