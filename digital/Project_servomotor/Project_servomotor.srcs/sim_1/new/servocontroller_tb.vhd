@@ -22,6 +22,7 @@ architecture Behavioral of servocontroller_tb is
     signal expectedAngle : real;
     constant clk_period : time := 20ms;
     constant servo_clk_period : time := 1960ns;
+
 begin
     servocontroller: entity work.servocontroller port map(
         clk, rst, servo_clk, set, address_data_bus, done, q
@@ -61,8 +62,10 @@ begin
     begin
         -- Setup
         expectedAngle <= -90.0;
-        setValuesForClockCycle("00000000", '0', '0', address_data_bus, set, rst);
-        wait for 0.01 ms; -- Fix set being 0 when bus reader checks
+        rst <= '0';
+        set <= '0';
+        address_data_bus <= (others => '0');
+        wait for 20.01 ms;
         
         -- Test Reset
         rst <= '1';  -- Assert reset
