@@ -26,7 +26,7 @@ begin
    -- Clock processes(from utils_package)
     generate_clk(servo_clk, servo_clk_period);
     
-    -- Test process
+    -- Test process without file
 --    process
 --    begin
 --        loop
@@ -51,6 +51,7 @@ begin
 --        end loop;
 --    end process;
     
+   -- Test process with file
    process is
     file read_file : text;
     variable in_line : line;
