@@ -126,14 +126,14 @@ set_property PACKAGE_PIN U16 [get_ports {done}]
 
 ##Pmod Header JA
 ##Sch name = JA1
-set_property PACKAGE_PIN J1 [get_ports {clk}]					
-	set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
+#set_property PACKAGE_PIN J1 [get_ports {clk}]					
+	#set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
 ##Sch name = JA2
-set_property PACKAGE_PIN L2 [get_ports {servo_clk}]					
-	set_property IOSTANDARD LVCMOS33 [get_ports {servo_clk}]
+#set_property PACKAGE_PIN L2 [get_ports {servo_clk}]					
+	#set_property IOSTANDARD LVCMOS33 [get_ports {servo_clk}]
 ##Sch name = JA3
-set_property PACKAGE_PIN J2 [get_ports {set}]					
-	set_property IOSTANDARD LVCMOS33 [get_ports {set}]
+#set_property PACKAGE_PIN J2 [get_ports {set}]					
+	#set_property IOSTANDARD LVCMOS33 [get_ports {set}]
 ##Sch name = JA4
 #set_property PACKAGE_PIN G2 [get_ports {JA[3]}]					
 	#set_property IOSTANDARD LVCMOS33 [get_ports {JA[3]}]
@@ -147,8 +147,8 @@ set_property PACKAGE_PIN J2 [get_ports {set}]
 #set_property PACKAGE_PIN H2 [get_ports {JA[6]}]					
 	#set_property IOSTANDARD LVCMOS33 [get_ports {JA[6]}]
 ##Sch name = JA10
-set_property PACKAGE_PIN G3 [get_ports {q}]					
-	set_property IOSTANDARD LVCMOS33 [get_ports {q}]
+#set_property PACKAGE_PIN G3 [get_ports {q}]					
+	#set_property IOSTANDARD LVCMOS33 [get_ports {q}]
 
 
 
@@ -182,17 +182,17 @@ set_property PACKAGE_PIN C16 [get_ports {address_data_bus[7]}]
 
 ##Pmod Header JC
 ##Sch name = JC1
-#set_property PACKAGE_PIN K17 [get_ports {JC[0]}]					
-	#set_property IOSTANDARD LVCMOS33 [get_ports {JC[0]}]
+set_property PACKAGE_PIN K17 [get_ports {clk}]					
+	set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
 ##Sch name = JC2
-#set_property PACKAGE_PIN M18 [get_ports {JC[1]}]					
-	#set_property IOSTANDARD LVCMOS33 [get_ports {JC[1]}]
+set_property PACKAGE_PIN M18 [get_ports {servo_clk}]					
+	set_property IOSTANDARD LVCMOS33 [get_ports {servo_clk}]
 ##Sch name = JC3
-#set_property PACKAGE_PIN N17 [get_ports {JC[2]}]					
-	#set_property IOSTANDARD LVCMOS33 [get_ports {JC[2]}]
+set_property PACKAGE_PIN N17 [get_ports {set}]					
+	set_property IOSTANDARD LVCMOS33 [get_ports {set}]
 ##Sch name = JC4
-#set_property PACKAGE_PIN P18 [get_ports {JC[3]}]					
-	#set_property IOSTANDARD LVCMOS33 [get_ports {JC[3]}]
+set_property PACKAGE_PIN P18 [get_ports {q}]					
+	set_property IOSTANDARD LVCMOS33 [get_ports {q}]
 ##Sch name = JC7
 #set_property PACKAGE_PIN L17 [get_ports {JC[4]}]					
 	#set_property IOSTANDARD LVCMOS33 [get_ports {JC[4]}]
