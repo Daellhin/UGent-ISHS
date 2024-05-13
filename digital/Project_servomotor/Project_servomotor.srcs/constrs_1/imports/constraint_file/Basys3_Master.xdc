@@ -4,12 +4,11 @@
 ## - rename the used ports (in each line, after get_ports) according to the top level signal names in the project
 
 ## Clock signal
-#set_property PACKAGE_PIN W5 [get_ports clk]							
-	#set_property IOSTANDARD LVCMOS33 [get_ports clk]
-	#create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
+set_property PACKAGE_PIN W5 [get_ports {clk_100MHz}]							
+	set_property IOSTANDARD LVCMOS33 [get_ports {clk_100MHz}]
+	create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports {clk_100MHz}]
 	
 set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets { clk }];
-set_property CLOCK_DEDICATED_ROUTE FALSE [get_nets { servo_clk }];
  
 ## Switches
 set_property PACKAGE_PIN V17 [get_ports {rst}]					
@@ -185,8 +184,8 @@ set_property PACKAGE_PIN C16 [get_ports {address_data_bus[7]}]
 set_property PACKAGE_PIN K17 [get_ports {clk}]					
 	set_property IOSTANDARD LVCMOS33 [get_ports {clk}]
 ##Sch name = JC2
-set_property PACKAGE_PIN M18 [get_ports {servo_clk}]					
-	set_property IOSTANDARD LVCMOS33 [get_ports {servo_clk}]
+#set_property PACKAGE_PIN M18 [get_ports {servo_clk}]					
+	#set_property IOSTANDARD LVCMOS33 [get_ports {servo_clk}]
 ##Sch name = JC3
 set_property PACKAGE_PIN N17 [get_ports {set}]					
 	set_property IOSTANDARD LVCMOS33 [get_ports {set}]

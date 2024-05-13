@@ -12,7 +12,7 @@ end servocontroller_tb;
 architecture Behavioral of servocontroller_tb is
     signal clk: STD_LOGIC;
     signal rst: STD_LOGIC;
-    signal servo_clk: STD_LOGIC;
+    signal system_clk: STD_LOGIC;
     signal set: STD_LOGIC;
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
  
@@ -21,7 +21,7 @@ architecture Behavioral of servocontroller_tb is
     signal ton : time;
     signal expectedAngle : real;
     constant clk_period : time := 20ms;
-    constant servo_clk_period : time := 1960ns;
+    constant system_clk_period : time := 10ns;
     
     procedure setValuesForClockCycle(
         constant address_data_bus_value : in std_logic_vector(7 downto 0);
@@ -40,12 +40,12 @@ architecture Behavioral of servocontroller_tb is
     
 begin
     servocontroller: entity work.servocontroller port map(
-        clk, rst, servo_clk, set, address_data_bus, done, q
+        clk, rst, system_clk, set, address_data_bus, done, q
     );
     
     -- Clock processes(from utils_package)
     generate_clk(clk, clk_period);
-    generate_clk(servo_clk, servo_clk_period);
+    generate_clk(system_clk, system_clk_period);
     
     process
         variable start_time : time;

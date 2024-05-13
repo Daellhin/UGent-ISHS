@@ -51,7 +51,7 @@ void setAdressDataBus(int data) {
 
 void IRAM_ATTR onTimer() {
   digitalWrite(clkPin, !digitalRead(clkPin));
-  digitalWrite(clkPin2, !digitalRead(clkPin));
+
   halver = !halver;
   if (halver) {
     switch (stepState) {
@@ -100,9 +100,5 @@ void setup() {
 }
 
 void loop() {
-  // Your main code here
-  digitalWrite(0, HIGH);
-  delay(500);
-  digitalWrite(0, LOW);
-  delay(500);
+
 }
