@@ -25,7 +25,7 @@ begin
     process(IP_clk_s)
     begin
         if rising_edge(IP_clk_s) then
-            if count = 16 then
+            if count = 8 then
                 count <= 0;
                 servo_clk_internal <= not servo_clk_internal;
             else

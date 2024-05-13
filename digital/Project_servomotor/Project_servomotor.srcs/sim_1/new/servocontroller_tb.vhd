@@ -30,7 +30,7 @@ begin
     
     -- Clock processes(from utils_package)
     generate_clk(clk, clk_period);
-    generate_clk(system_clk, system_clk_period);
+    generate_clk(system_clk, servo_clk_period);
     
     process
         variable start_time : time;

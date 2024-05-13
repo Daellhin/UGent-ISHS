@@ -6,7 +6,6 @@ hw_timer_t* timer = NULL;
 
 const int clkPin = 22;
 const int setPin = 21;
-const int clkPin2 = 23;
 
 int stepState = 0;
 int count = 0;
