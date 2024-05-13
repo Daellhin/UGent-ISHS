@@ -4,27 +4,54 @@
 
 hw_timer_t* timer = NULL;
 
-const int clkPin = 5;
-const int setPin = 18;
+const int clkPin = 22;
+const int setPin = 21;
+const int clkPin2 = 23;
 
 int stepState = 0;
 int count = 0;
-int halver = false;
+bool halver = false;
 
 void setAdressDataBus(int data) {
-  pinMode(34, 1 == ((data >> 7) & 1));
-  pinMode(35, 1 == ((data >> 6) & 1));
-  pinMode(32, 1 == ((data >> 5) & 1));
-  pinMode(33, 1 == ((data >> 4) & 1));
-  pinMode(25, 1 == ((data >> 3) & 1));
-  pinMode(26, 1 == ((data >> 2) & 1));
-  pinMode(27, 1 == ((data >> 1) & 1));
-  pinMode(14, 1 == ((data >> 0) & 1));
+  // Serial.print("--");
+  // Serial.println(data);
+  digitalWrite(19, 1 == ((data >> 7) & 1));
+  // Serial.print(19);
+  // Serial.print("-)");
+  // Serial.println((data >> 7) & 1);
+  digitalWrite(18, 1 == ((data >> 6) & 1));
+  // Serial.print(18);
+  // Serial.print("-)");
+  // Serial.println((data >> 6) & 1);
+  digitalWrite(5, 1 == ((data >> 5) & 1));
+  // Serial.print(5);
+  // Serial.print("-)");
+  // Serial.println((data >> 5) & 1);
+  digitalWrite(14, 1 == ((data >> 4) & 1));
+  // Serial.print(14);
+  // Serial.print("-)");
+  // Serial.println((data >> 4) & 1);
+  digitalWrite(12, 1 == ((data >> 3) & 1));
+  // Serial.print(12);
+  // Serial.print("-)");
+  // Serial.println((data >> 3) & 1);
+  digitalWrite(4, 1 == ((data >> 2) & 1));
+  // Serial.print(4);
+  // Serial.print("-)");
+  // Serial.println((data >> 2) & 1);
+  digitalWrite(0, 1 == ((data >> 1) & 1));
+  // Serial.print(0);
+  // Serial.print("-)");
+  // Serial.println((data >> 1) & 1);
+  digitalWrite(2, 1 == ((data >> 0) & 1));
+  // Serial.print(2);
+  // Serial.print("-)");
+  // Serial.println((data >> 0) & 1);
 }
 
 void IRAM_ATTR onTimer() {
   digitalWrite(clkPin, !digitalRead(clkPin));
-  
+  digitalWrite(clkPin2, !digitalRead(clkPin));
   halver = !halver;
   if (halver) {
     switch (stepState) {
@@ -48,18 +75,22 @@ void IRAM_ATTR onTimer() {
 }
 
 void setup() {
+  //Serial.begin(9600);
+
   pinMode(clkPin, OUTPUT);
+  pinMode(clkPin2, OUTPUT);
   pinMode(setPin, OUTPUT);
+  pinMode(0, OUTPUT);
 
   // position vector (7 downto 0)
-  pinMode(34, OUTPUT);
-  pinMode(35, OUTPUT);
-  pinMode(32, OUTPUT);
-  pinMode(33, OUTPUT);
-  pinMode(25, OUTPUT);
-  pinMode(26, OUTPUT);
-  pinMode(27, OUTPUT);
+  pinMode(19, OUTPUT);
+  pinMode(18, OUTPUT);
+  pinMode(5, OUTPUT);
   pinMode(14, OUTPUT);
+  pinMode(12, OUTPUT);
+  pinMode(4, OUTPUT);
+  pinMode(0, OUTPUT);
+  pinMode(2, OUTPUT);
 
   // Initialize timer: to generate a clock signal with a period of 20 ms
   timer = timerBegin(0, 80, true); // 80 as prescaler (80MHz clock)
@@ -70,5 +101,8 @@ void setup() {
 
 void loop() {
   // Your main code here
-
+  digitalWrite(0, HIGH);
+  delay(500);
+  digitalWrite(0, LOW);
+  delay(500);
 }
