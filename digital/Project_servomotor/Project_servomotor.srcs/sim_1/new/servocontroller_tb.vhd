@@ -37,7 +37,7 @@ begin
         variable end_time : time;
         variable duration : time;
         variable npos: integer;
-        variable angle: real;
+        variable angleFromPWM: real;
         variable pwm_count : integer := 0;
         constant tsc : time := 0.00196ms;
         constant noffset: integer := 637;
@@ -50,9 +50,9 @@ begin
         ton <= duration;
         
         npos := (duration/tsc) - noffset;
-        angle := -90.0+(180.0/255.0*real(npos));
+        angleFromPWM := -90.0+(180.0/256.0*real(npos));
         pwm_count := pwm_count+1;
-        report "PWM(" & integer'image(pwm_count) &"): " & time'image(duration)&" -> " & round(angle, 2) & "=" & round(expectedAngle, 3);
+        report "PWM(" & integer'image(pwm_count) &"): " & time'image(duration)&" -> " & round(angleFromPWM, 2) & "=" & round(expectedAngle, 3);
     end process;
     
     -- Test process with array
