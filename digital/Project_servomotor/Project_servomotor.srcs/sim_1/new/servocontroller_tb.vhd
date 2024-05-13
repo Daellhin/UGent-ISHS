@@ -22,6 +22,22 @@ architecture Behavioral of servocontroller_tb is
     signal expectedAngle : real;
     constant clk_period : time := 20ms;
     constant servo_clk_period : time := 1960ns;
+    
+    procedure setValuesForClockCycle(
+        constant address_data_bus_value : in std_logic_vector(7 downto 0);
+        constant set_value : in std_logic;
+        constant rst_value : in std_logic;
+        signal address_data_bus: out STD_LOGIC_VECTOR (7 downto 0);
+        signal set: out STD_LOGIC;
+        signal rst: out STD_LOGIC
+    ) is
+    begin
+        address_data_bus <= address_data_bus_value;
+        set <= set_value;
+        rst <= rst_value;
+        wait for 20 ms;
+    end procedure;
+    
 begin
     servocontroller: entity work.servocontroller port map(
         clk, rst, servo_clk, set, address_data_bus, done, q
@@ -59,12 +75,10 @@ begin
     begin
         -- Setup
         expectedAngle <= -90.0;
-        rst <= '0';
-        set <= '0';
-        address_data_bus <= (others => '0');
-        wait for 20.01 ms;
+        setValuesForClockCycle("00000000", '0', '0', address_data_bus, set, rst);
+        wait for 0.01 ms; -- Fix set being 0 when bus reader checks
         
-        -- Test: -30 graden
+        -- Test: -30 degrees
         address_data_bus <= "00000001";
         set <= '1';
         wait for 20 ms;
@@ -73,6 +87,8 @@ begin
         set <= '0';
         wait for 20 ms;
         expectedAngle <= -30.0;
+        
+        -- Test: preemption then 0 degrees
 
         wait;
     end process;
