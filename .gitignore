@@ -9,7 +9,6 @@
 *.wdf
 *.bat
 *.obj
-*.dcp
 *.xml
 *.bit
 *.jou
