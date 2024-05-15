@@ -3,50 +3,66 @@
    <wave_state>
    </wave_state>
    <db_ref_list>
-      <db_ref path="servo_clk_tb_behav.wdb" id="1">
+      <db_ref path="servocontroller_tb_behav.wdb" id="1">
          <top_modules>
             <top_module name="glbl" />
-            <top_module name="servo_clk_tb" />
+            <top_module name="servocontroller_tb" />
             <top_module name="utils_package" />
          </top_modules>
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="1.896667 us"></ZoomStartTime>
-      <ZoomEndTime time="8.516668 us"></ZoomEndTime>
-      <Cursor1Time time="5.350000 us"></Cursor1Time>
+      <ZoomStartTime time="18,000.010000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="21,340.010000001 ms"></ZoomEndTime>
+      <Cursor1Time time="20,780.010000000 ms"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="404"></NameColumnWidth>
-      <ValueColumnWidth column_width="190"></ValueColumnWidth>
+      <ValueColumnWidth column_width="184"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="7" />
-   <wvobject fp_name="/servo_clk_tb/system_clk" type="logic">
+   <WVObjectSize size="11" />
+   <wvobject fp_name="/servocontroller_tb/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/servocontroller_tb/rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/servocontroller_tb/system_clk" type="logic">
       <obj_property name="ElementShortName">system_clk</obj_property>
       <obj_property name="ObjectShortName">system_clk</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/servo_clk" type="logic">
-      <obj_property name="ElementShortName">servo_clk</obj_property>
-      <obj_property name="ObjectShortName">servo_clk</obj_property>
+   <wvobject fp_name="/servocontroller_tb/set" type="logic">
+      <obj_property name="ElementShortName">set</obj_property>
+      <obj_property name="ObjectShortName">set</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/servoCLK/servo_clk_internal" type="logic">
-      <obj_property name="ElementShortName">servo_clk_internal</obj_property>
-      <obj_property name="ObjectShortName">servo_clk_internal</obj_property>
+   <wvobject fp_name="/servocontroller_tb/address_data_bus" type="array">
+      <obj_property name="ElementShortName">address_data_bus[7:0]</obj_property>
+      <obj_property name="ObjectShortName">address_data_bus[7:0]</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/duration" type="other">
-      <obj_property name="ElementShortName">duration</obj_property>
-      <obj_property name="ObjectShortName">duration</obj_property>
+   <wvobject fp_name="/servocontroller_tb/done" type="logic">
+      <obj_property name="ElementShortName">done</obj_property>
+      <obj_property name="ObjectShortName">done</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/system_clk_period" type="other">
-      <obj_property name="ElementShortName">system_clk_period</obj_property>
-      <obj_property name="ObjectShortName">system_clk_period</obj_property>
+   <wvobject fp_name="/servocontroller_tb/q" type="logic">
+      <obj_property name="ElementShortName">q</obj_property>
+      <obj_property name="ObjectShortName">q</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/servoCLK/locked" type="logic">
-      <obj_property name="ElementShortName">locked</obj_property>
-      <obj_property name="ObjectShortName">locked</obj_property>
+   <wvobject fp_name="/servocontroller_tb/ton" type="other">
+      <obj_property name="ElementShortName">ton</obj_property>
+      <obj_property name="ObjectShortName">ton</obj_property>
    </wvobject>
-   <wvobject fp_name="/servo_clk_tb/servoCLK/count" type="other">
-      <obj_property name="ElementShortName">count</obj_property>
-      <obj_property name="ObjectShortName">count</obj_property>
+   <wvobject fp_name="/servocontroller_tb/expectedAngle" type="other">
+      <obj_property name="ElementShortName">expectedAngle</obj_property>
+      <obj_property name="ObjectShortName">expectedAngle</obj_property>
+   </wvobject>
+   <wvobject fp_name="/servocontroller_tb/clk_period" type="other">
+      <obj_property name="ElementShortName">clk_period</obj_property>
+      <obj_property name="ObjectShortName">clk_period</obj_property>
+   </wvobject>
+   <wvobject fp_name="/servocontroller_tb/servo_clk_period" type="other">
+      <obj_property name="ElementShortName">servo_clk_period</obj_property>
+      <obj_property name="ObjectShortName">servo_clk_period</obj_property>
    </wvobject>
 </wave_config>
