@@ -14,14 +14,14 @@ architecture Behavioral of bus_reader_tb is
     signal done: STD_LOGIC;
     signal WhichTest: integer := 0;
 
-
--- Test Case
-     procedure SetValuesForClockCycle(constant address_data_bus_value : in std_logic_vector(7 downto 0);
-                             constant set_value : in std_logic;
-                             constant rst_value : in std_logic;
-                             signal address_data_bus: out STD_LOGIC_VECTOR (7 downto 0);
-                             signal set: out STD_LOGIC;
-                             signal rst: out STD_LOGIC) is
+    -- Procedure to set all values in one clock cycle(20ms)
+    procedure SetValuesForClockCycle(
+        constant address_data_bus_value : in std_logic_vector(7 downto 0);
+        constant set_value : in std_logic;
+        constant rst_value : in std_logic;
+        signal address_data_bus: out STD_LOGIC_VECTOR (7 downto 0);
+        signal set: out STD_LOGIC;
+        signal rst: out STD_LOGIC) is
     begin
         address_data_bus <= address_data_bus_value;
         set <= set_value;
@@ -29,8 +29,7 @@ architecture Behavioral of bus_reader_tb is
         wait for 20 ms;
     end procedure;
     
-
--- Component declaration
+    -- Component declaration
     component bus_reader
         port (
             clk : in std_logic;
@@ -41,7 +40,6 @@ architecture Behavioral of bus_reader_tb is
             done : out std_logic
         );
     end component;
-
 begin
     bus_reader_inst: bus_reader port map( -- explicit
         clk => clk, 
@@ -62,65 +60,56 @@ begin
     end process;
 
     process
-
     begin
         rst <= '0';
         set <= '0';
         address_data_bus <= (others => '0');
         wait for 20.01 ms;  -- Extra 0.1ms, anders word bus data als adress gelezen
 
-        -- Test: Corect operation
+        -- Test 1: Corect operation
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
         SetValuesForClockCycle("01010101", '1', '0', address_data_bus, set, rst); -- Set data
-        SetValuesForClockCycle("01010101", '0', '0', address_data_bus, set, rst); -- Wait for result
+        wait for 20ms; -- Wait for result
 
-        -- Test: Do nothing
+        -- Test 2: Short set, preemption
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000001", '0', '0', address_data_bus, set, rst);  -- Correct adress, no set
         
-        -- Test: Correct operation
+        -- Test 3: Correct operation
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
         SetValuesForClockCycle("10000001", '1', '0', address_data_bus, set, rst); -- Set data
         SetValuesForClockCycle("00000000", '0', '0', address_data_bus, set, rst); -- Wait for result, with empty adressData bus
         
-        -- Test: Reset
+        -- Test 4: Async reset
+        wait for 17ms;
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000000", '0', '1', address_data_bus, set, rst); -- Reset
         wait for 20ms;
         
-        -- Test: Correct address with no follow up data
+        -- Test 5: Correct address with no follow up data, preemption
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
         wait for 60ms;
         
-        -- Test: Reset
+        -- Test 6: Sync reset
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000000", '1', '1', address_data_bus, set, rst); -- Reset and set
         wait for 20ms;
         
-        -- Test: Wrong adress, do nothing
+        -- Test 7: Wrong adress, do nothing
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00001000", '1', '0', address_data_bus, set, rst); -- Set wrong address
         SetValuesForClockCycle("01011001", '1', '0', address_data_bus, set, rst); -- Set data
 
-        -- Test: Broadcast, corect operation
+        -- Test 8: Broadcast, corect operation
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("11111111", '1', '0', address_data_bus, set, rst); -- Set broadcast adress
         SetValuesForClockCycle("10100011", '1', '0', address_data_bus, set, rst); -- Set data
-        
-        
-    end process;
-
-
-    data_check: process (data,address_data_bus)
-        begin
-        if data = address_data_bus then
-            report "Data matches expected output: " & integer'image(to_integer(unsigned(data)));
-        else 
-            report "Data differs from expected output: " & integer'image(to_integer(unsigned(data)));
-        end if;
+        wait for 20ms; -- Wait for result
+        wait for 20ms; -- Show done
+        std.env.stop;
     end process;
 
 end Behavioral;

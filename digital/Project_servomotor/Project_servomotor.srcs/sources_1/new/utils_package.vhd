@@ -2,7 +2,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.numeric_std.all;
 use std.textio.all;
-use IEEE.math_real.all;
 use STD.TEXTIO.ALL;
 
 package utils_package is
@@ -25,7 +24,10 @@ package body utils_package is
         end loop;
     end generate_clk;
     
-    function round(number: in real; decimals: in integer) return string is
+    function round(
+        number: in real;
+        decimals: in integer
+    ) return string is
         variable scaler : integer;
     begin
         scaler := 10**decimals;
