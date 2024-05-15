@@ -2,6 +2,9 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use ieee.numeric_std.all;
 
+library xil_defaultlib;
+use xil_defaultlib.utils_package.all;
+
 entity bus_reader_tb is
 end bus_reader_tb;
 
@@ -49,15 +52,8 @@ begin
         data => data, -- connectie 2 ASMs
         done => done -- servo_done
     );
-
-    process
-    begin
-        clk <= '1';
-        loop
-            wait for 10 ms;
-            clk <= not clk; 
-        end loop;
-    end process;
+    -- Clock proces(from utils_package)
+    generate_clk(clk, 20 ms);
 
     process
     begin
@@ -109,6 +105,7 @@ begin
         SetValuesForClockCycle("10100011", '1', '0', address_data_bus, set, rst); -- Set data
         wait for 20ms; -- Wait for result
         wait for 20ms; -- Show done
+        
         std.env.stop;
     end process;
 

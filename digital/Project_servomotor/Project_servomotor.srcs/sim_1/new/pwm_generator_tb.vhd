@@ -14,8 +14,8 @@ architecture Behavioral of pwm_generator_tb is
     signal servo_clk: STD_LOGIC;
     signal data : STD_LOGIC_VECTOR (7 downto 0);
     signal q : STD_LOGIC; -- PWM
-    signal ton: time;
     
+    signal pwm_duration: time;
     signal angleFromPWM: real := 0.0;
     signal angleFromData: real := 0.0;
     signal previousData : STD_LOGIC_VECTOR (7 downto 0);
@@ -48,9 +48,9 @@ begin
             -- Save data for 20 ms for use in validation
             previousData <= data;
             data <= data_file;
-            
             wait for 20 ms;
         end loop;
+        previousData <= data;
         wait for 20 ms;
         
         file_close(read_file);
@@ -63,7 +63,7 @@ begin
         
         variable test_count: integer := 0;
         variable start_time : time;
-        variable duration : time;
+        variable pwm_duration_i : time;
         variable npos: integer;
         variable angleFromPWM_i: real;
         variable angleFromData_i: real;
@@ -74,18 +74,17 @@ begin
         -- Measure and calulate values 
         wait until rising_edge(q);
         start_time := now;
-        previousData <= data;
         wait until falling_edge(q);
         
-        duration := now - start_time;
-        npos := (duration/tsc) - noffset;
+        pwm_duration_i := now - start_time;
+        npos := (pwm_duration_i/tsc) - noffset;
         angleFromPWM_i := -90.0+(180.0/256.0*npos);
         angleFromData_i := -90.0+(180.0/256.0*to_integer(unsigned(previousData)));
         
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
         println(out_file, "    Data: "&to_string(previousData)&"  -> "&to_string(angleFromData_i, "%.6f°"));
-        println(out_file, "    PWM: "&to_string(duration, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
+        println(out_file, "    PWM: "&to_string(pwm_duration_i, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
         if (angleFromPWM_i = angleFromData_i) then
             println(out_file, "    Check: OK");
             successful_tests <= successful_tests+1;
@@ -97,6 +96,8 @@ begin
         -- Output test results to simulator view
         test_count := test_count+1;
         angleFromPWM <= angleFromPWM_i;
+        angleFromData <= angleFromData_i;
+        pwm_duration <= pwm_duration_i;
     end process;
     
     -- Apend test report to file
