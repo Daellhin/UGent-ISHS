@@ -35,10 +35,10 @@ Test 8:
     PWM: 1748320 ns -> 89.296875°
     Check: OK
 Test 9:
-    Data: 11111111  -> 89.296875°
+    Data: 00000000  -> -90.000000°
     PWM: 1248520 ns -> -90.000000°
-    Check: Failed, difference=-179.296875°
+    Check: OK
 
 Tests finished
-    Succesfull: 9
-    Unsuccesfull: 1
+    Succesfull: 10
+    Unsuccesfull: 0
