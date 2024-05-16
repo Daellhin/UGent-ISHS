@@ -4,9 +4,13 @@ use IEEE.numeric_std.all;
 use std.textio.all;
 use STD.TEXTIO.ALL;
 
+library xil_defaultlib;
+use xil_defaultlib.constants_package.all;
+
 package utils_package is
     procedure generate_clk(signal clk: out std_logic; constant period : in time);
     procedure println(file file_handle : text; constant string_to_print: in string);
+    function angle_from_npos(constant npos: in integer) return real;
 end package utils_package;
 
 package body utils_package is
@@ -32,5 +36,12 @@ package body utils_package is
         write(row, string_to_print);
         writeline(file_handle,row);
     end println;
+    
+    function angle_from_npos(
+        constant npos: in integer
+    ) return real is
+    begin
+        return -90.0+(180.0/255.0*npos);
+    end angle_from_npos;
     
 end package body utils_package;

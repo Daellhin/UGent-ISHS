@@ -7,4 +7,6 @@ package constants_package is
     constant SYSTEM_CLK_PERIOD : time := 10ns;
     constant SERVO_CLK_PERIOD : time := 1960ns;
     constant CLK_PERIOD : time := 20ms;
+    
+    constant N_OFFSET: integer := 637;
 end package constants_package;

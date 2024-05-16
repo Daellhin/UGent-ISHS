@@ -16,9 +16,9 @@ architecture Behavioral of pwm_generator_tb is
     signal data : STD_LOGIC_VECTOR (7 downto 0);
     signal q : STD_LOGIC; -- PWM
     
-    signal pwm_duration: time;
-    signal angleFromPWM: real := 0.0;
+    signal Ton: time;
     signal angleFromData: real := 0.0;
+    signal angleFromPWM: real := 0.0;
     signal previousData : STD_LOGIC_VECTOR (7 downto 0);
     signal successful_tests : integer := 0;
     signal unsuccessful_tests : integer := 0;
@@ -44,8 +44,7 @@ begin
             readline(read_file, in_line);
             read(in_line, data_file);
             
-            -- Save data for 20 ms for use in validation
-            previousData <= data;
+            previousData <= data; -- Save data for 20 ms for use in validation
             data <= data_file;
             wait for 20 ms;
         end loop;
@@ -66,9 +65,6 @@ begin
         variable npos: integer;
         variable angleFromPWM_i: real;
         variable angleFromData_i: real;
-
-        constant tsc : time := 0.00196ms;
-        constant noffset: integer := 637;
     begin
         -- Measure and calulate values 
         wait until rising_edge(q);
@@ -76,9 +72,9 @@ begin
         wait until falling_edge(q);
         
         pwm_duration_i := now - start_time;
-        npos := (pwm_duration_i/tsc) - noffset;
-        angleFromPWM_i := -90.0+(180.0/256.0*npos);
-        angleFromData_i := -90.0+(180.0/256.0*to_integer(unsigned(previousData)));
+        npos := (pwm_duration_i/SERVO_CLK_PERIOD) - N_OFFSET;
+        angleFromPWM_i := angle_from_npos(npos);
+        angleFromData_i := angle_from_npos(to_integer(unsigned(previousData)));
         
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
@@ -96,7 +92,7 @@ begin
         test_count := test_count+1;
         angleFromPWM <= angleFromPWM_i;
         angleFromData <= angleFromData_i;
-        pwm_duration <= pwm_duration_i;
+        Ton <= pwm_duration_i;
     end process;
     
     -- Apend test report to file
