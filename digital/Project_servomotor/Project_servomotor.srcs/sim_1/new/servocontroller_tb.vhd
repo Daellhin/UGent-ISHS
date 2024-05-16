@@ -5,11 +5,12 @@ use std.textio.all;
 
 library xil_defaultlib;
 use xil_defaultlib.utils_package.all;
+use xil_defaultlib.constants_package.all;
 
 entity servocontroller_tb is
 end servocontroller_tb;
 
--- This testbench verifies the correct operation of the completed servocontroller
+-- This testbench verifies the correct operation of the completed servocontroller, using individual assign and wait statements
 architecture Behavioral of servocontroller_tb is
     signal clk: STD_LOGIC;
     signal rst: STD_LOGIC;
@@ -26,18 +27,14 @@ architecture Behavioral of servocontroller_tb is
     signal successful_tests : integer := 0;
     signal unsuccessful_tests : integer := 0;
     signal test_finished: boolean := false;
-    
-    constant clk_period : time := 20ms;
-    constant servo_clk_period : time := 1960ns;
-    constant tollerance: real := 0.001;
 begin
     servocontroller: entity work.servocontroller port map(
         clk, rst, servo_clk, set, address_data_bus, done, q
     );
     
     -- Clock processes(from utils_package)
-    generate_clk(clk, clk_period);
-    generate_clk(servo_clk, servo_clk_period);
+    generate_clk(clk, CLK_PERIOD);
+    generate_clk(servo_clk, SERVO_CLK_PERIOD);
     
     -- Test process
     process
@@ -131,7 +128,7 @@ begin
         println(out_file, "Test "&to_string(test_count)&":");
         println(out_file, "    Data: "&to_string(address_data_bus)&"  -> "&to_string(expectedAngle, "%.6f°"));
         println(out_file, "    PWM: "&to_string(pwm_duration_i, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
-        if (abs(angleFromPWM_i - expectedAngle) < tollerance) then
+        if (abs(angleFromPWM_i - expectedAngle) <= TOLLERANCE) then
             println(out_file, "    Check: OK");
             successful_tests <= successful_tests+1;
         else

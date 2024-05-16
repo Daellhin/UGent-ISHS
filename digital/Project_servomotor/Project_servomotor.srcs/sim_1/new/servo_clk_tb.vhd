@@ -4,6 +4,7 @@ use STD.TEXTIO.ALL;
 
 library xil_defaultlib;
 use xil_defaultlib.utils_package.all;
+use xil_defaultlib.constants_package.all;
 
 entity servo_clk_tb is
 end servo_clk_tb;
@@ -13,14 +14,12 @@ architecture Behavioral of servo_clk_tb is
     signal system_clk: STD_LOGIC;
     signal servo_clk: STD_LOGIC;
     signal duration: time;
-    
-    constant system_clk_period : time := 10ns;
 begin
     servoCLK: entity work.servo_clk port map(
         system_clk, servo_clk
     );
     
-    generate_clk(system_clk, system_clk_period);
+    generate_clk(system_clk, SYSTEM_CLK_PERIOD);
     
     process
         file out_file: text open write_mode is "servo_clk_tb_output.txt";

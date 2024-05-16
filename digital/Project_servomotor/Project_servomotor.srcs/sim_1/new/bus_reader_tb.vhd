@@ -4,10 +4,12 @@ use ieee.numeric_std.all;
 
 library xil_defaultlib;
 use xil_defaultlib.utils_package.all;
+use xil_defaultlib.constants_package.all;
 
 entity bus_reader_tb is
 end bus_reader_tb;
 
+-- This testbench verifies the correct operation of the bus reader, using a procecess that simplifies the setting of signals
 architecture Behavioral of bus_reader_tb is
     signal clk: STD_LOGIC;
     signal rst: STD_LOGIC;

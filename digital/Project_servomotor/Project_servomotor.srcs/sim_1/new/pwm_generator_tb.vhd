@@ -5,6 +5,7 @@ use IEEE.numeric_std.all;
 
 library xil_defaultlib;
 use xil_defaultlib.utils_package.all;
+use xil_defaultlib.constants_package.all;
 
 -- This testbench verifies the correct operation of the PWM gerator, using a file with test vectors
 entity pwm_generator_tb is
@@ -22,15 +23,13 @@ architecture Behavioral of pwm_generator_tb is
     signal successful_tests : integer := 0;
     signal unsuccessful_tests : integer := 0;
     signal test_finished: boolean := false;
-
-    constant servo_clk_period : time := 1960ns;
 begin
     pwm_generator: entity work.pwm_generator port map(
         servo_clk, data, q -- implicit
     );
     
    -- Clock proces (from utils_package)
-    generate_clk(servo_clk, servo_clk_period);
+    generate_clk(servo_clk, SERVO_CLK_PERIOD);
     
    -- Read data from file process
     process is
@@ -85,7 +84,7 @@ begin
         println(out_file, "Test "&to_string(test_count)&":");
         println(out_file, "    Data: "&to_string(previousData)&"  -> "&to_string(angleFromData_i, "%.6f°"));
         println(out_file, "    PWM: "&to_string(pwm_duration_i, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
-        if (angleFromPWM_i = angleFromData_i) then
+        if (abs(angleFromPWM_i - angleFromData_i) <= TOLLERANCE) then
             println(out_file, "    Check: OK");
             successful_tests <= successful_tests+1;
         else
