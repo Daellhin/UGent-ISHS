@@ -13,7 +13,7 @@ end servo_clk_tb;
 architecture Behavioral of servo_clk_tb is
     signal system_clk: STD_LOGIC;
     signal servo_clk: STD_LOGIC;
-    signal duration: time;
+    signal Tsc: time;
 begin
     servoCLK: entity work.servo_clk port map(
         system_clk, servo_clk
@@ -26,19 +26,23 @@ begin
         
         variable test_count: integer := 0;
         variable start_time : time;
-        variable duration_i : time;
+        variable Tsc_i : time;
+        
+        constant noffset: integer := 637;
     begin
         -- Measure
         start_time := now;
         wait until rising_edge(servo_clk);
-        duration_i := now-start_time;
+        Tsc_i := now-start_time;
         
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
-        println(out_file, "    Duration: "&to_string(duration)&":");
+        println(out_file, "    Tsc: "&to_string(Tsc));
+        println(out_file, "    Ton(0): "&to_string((noffset+0)*Tsc, ns));
+        println(out_file, "    Ton(255): "&to_string((noffset+255)*Tsc, ns));
         
         -- Output test results to simulator view
-        duration <= duration_i;
+        Tsc <= Tsc_i;
         test_count := test_count+1;
     end process;
 

@@ -44,7 +44,7 @@ begin
                 reset_count <= '1';
                 read_data <= '1';
             when T1 =>
-                if(countREG < 10201) then
+                if(countREG < period) then
                     next_state <= T1;
                 else
                     next_state <= T0;
