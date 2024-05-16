@@ -27,19 +27,17 @@ begin
         variable test_count: integer := 0;
         variable start_time : time;
         variable Tsc_i : time;
-        
-        constant noffset: integer := 637;
     begin
         -- Measure
         start_time := now;
         wait until rising_edge(servo_clk);
         Tsc_i := now-start_time;
-        
+
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
-        println(out_file, "    Tsc: "&to_string(Tsc, ns));
-        println(out_file, "    Ton(0): "&to_string((noffset+0)*Tsc, ns));
-        println(out_file, "    Ton(255): "&to_string((noffset+255)*Tsc, ns));
+        println(out_file, "    Tsc: "&to_string(Tsc_i, ns));
+        println(out_file, "    Ton(0): "&to_string((N_OFFSET+0)*Tsc_i, ns));
+        println(out_file, "    Ton(255): "&to_string((N_OFFSET+255)*Tsc_i, ns));
         
         -- Output test results to simulator view
         Tsc <= Tsc_i;

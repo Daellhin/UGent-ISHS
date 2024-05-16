@@ -112,7 +112,7 @@ begin
     -- Measure and output results to file process
     process
         file out_file: text open write_mode is "servocontroller_tb_output.txt";
-        
+
         variable test_count: integer := 0;
         variable start_time : time;
         variable pwm_duration_i : time;
@@ -155,6 +155,7 @@ begin
             println(out_file, "Tests finished");
             println(out_file, "    Succesfull: "&to_string(successful_tests));
             println(out_file, "    Unsuccesfull: "&to_string(unsuccessful_tests));
+             println(out_file, ""&to_string(COUNT_PERIOD));
             std.env.stop;
         end if;
     end process;

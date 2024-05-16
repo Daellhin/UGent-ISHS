@@ -2,6 +2,9 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.numeric_std.all;
 
+library xil_defaultlib;
+use xil_defaultlib.constants_package.all;
+
 entity pwm_generator is
     Generic (
             width: positive := 8);
@@ -11,9 +14,6 @@ entity pwm_generator is
 end pwm_generator;
 
 architecture Behavioral of pwm_generator is
-    constant offset: integer := 637;
-    constant period: integer := 10201;
-
     type state_type is (T0,T1);
     signal state, next_state: state_type := T0;
     -- count register, and signals
@@ -44,7 +44,7 @@ begin
                 reset_count <= '1';
                 read_data <= '1';
             when T1 =>
-                if(countREG < period) then
+                if(countREG < COUNT_PERIOD) then
                     next_state <= T1;
                 else
                     next_state <= T0;
@@ -59,7 +59,7 @@ begin
         if state = T0 then
             q <= '0';
         elsif state = T1 then
-            if countREG < to_integer(unsigned(dataREG)) + offset then
+            if countREG < to_integer(unsigned(dataREG)) + N_OFFSET then
                 q <= '1';
             else
                 q <= '0';
