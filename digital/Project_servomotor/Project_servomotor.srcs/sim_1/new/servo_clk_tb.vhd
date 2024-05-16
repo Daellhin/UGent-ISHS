@@ -37,7 +37,7 @@ begin
         
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
-        println(out_file, "    Tsc: "&to_string(Tsc));
+        println(out_file, "    Tsc: "&to_string(Tsc, ns));
         println(out_file, "    Ton(0): "&to_string((noffset+0)*Tsc, ns));
         println(out_file, "    Ton(255): "&to_string((noffset+255)*Tsc, ns));
         
