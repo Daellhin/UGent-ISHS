@@ -62,14 +62,20 @@ void IRAM_ATTR onTimer() {
     case 1:
       setAdressDataBus(count);
       digitalWrite(setPin, HIGH);
-      count = (count + 32) % 256;
+      count += 32;
+      if(count == 256) {
+        count = 255;
+      }
+      else if(count >= 256) {
+        count = 0;
+      }
       break;
     case 2:
       // wait
       digitalWrite(setPin, LOW);
       break;
     }
-    stepState = (stepState + 1) % 3;
+    stepState = (stepState + 1) % 20;
   }
 }
 
@@ -77,7 +83,6 @@ void setup() {
   //Serial.begin(9600);
 
   pinMode(clkPin, OUTPUT);
-  pinMode(clkPin2, OUTPUT);
   pinMode(setPin, OUTPUT);
   pinMode(0, OUTPUT);
 
