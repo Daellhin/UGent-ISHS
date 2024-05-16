@@ -42,3 +42,7 @@ Test 9:
 Tests finished
     Succesfull: 10
     Unsuccesfull: 0
+
+Tests finished
+    Succesfull: 957
+    Unsuccesfull: 84

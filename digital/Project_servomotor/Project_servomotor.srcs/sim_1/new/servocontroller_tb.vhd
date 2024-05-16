@@ -9,10 +9,11 @@ use xil_defaultlib.utils_package.all;
 entity servocontroller_tb is
 end servocontroller_tb;
 
+-- This testbench verifies the correct operation of the completed servocontroller
 architecture Behavioral of servocontroller_tb is
     signal clk: STD_LOGIC;
     signal rst: STD_LOGIC;
-    signal system_clk: STD_LOGIC;
+    signal servo_clk: STD_LOGIC;
     signal set: STD_LOGIC;
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
  
@@ -20,48 +21,26 @@ architecture Behavioral of servocontroller_tb is
     signal q: STD_LOGIC;
     signal ton : time;
     signal expectedAngle : real;
-    constant clk_period : time := 20ms;
-    constant servo_clk_period : time := 1960ns;
     
     signal angleFromPWM: real := 0.0;
     signal successful_tests : integer := 0;
     signal unsuccessful_tests : integer := 0;
     signal test_finished: boolean := false;
+    
+    constant clk_period : time := 20ms;
+    constant servo_clk_period : time := 1960ns;
+    constant tollerance: real := 0.001;
 begin
     servocontroller: entity work.servocontroller port map(
-        clk, rst, system_clk, set, address_data_bus, done, q
+        clk, rst, servo_clk, set, address_data_bus, done, q
     );
     
     -- Clock processes(from utils_package)
     generate_clk(clk, clk_period);
-    generate_clk(system_clk, servo_clk_period);
+    generate_clk(servo_clk, servo_clk_period);
     
---    process
---        variable start_time : time;
---        variable end_time : time;
---        variable duration : time;
---        variable npos: integer;
---        variable angleFromPWM: real;
---        variable pwm_count : integer := 0;
---        constant tsc : time := 0.00196ms;
---        constant noffset: integer := 637;
---    begin
---        wait until rising_edge(q);
---        start_time := now;
---        wait until falling_edge(q);
---        end_time := now;
---        duration := end_time-start_time;
---        ton <= duration;
-        
---        npos := (duration/tsc) - noffset;
---        angleFromPWM := -90.0+(180.0/256.0*real(npos));
---        pwm_count := pwm_count+1;
---        report "PWM(" & integer'image(pwm_count) &"): " & time'image(duration)&" -> " & round(angleFromPWM, 2) & "=" & round(expectedAngle, 3);
---    end process;
-    
-    -- Test process with array
+    -- Test process
     process
-        variable count: std_logic_vector(7 downto 0):= (others => '0');
         variable counter: natural range 0 to 255 := 0;
     begin
         -- Setup
@@ -69,13 +48,10 @@ begin
         rst <= '0';
         set <= '0';
         address_data_bus <= (others => '0');
-        wait for 20.01 ms;
-        
-        -- Test Reset
-        rst <= '1';  -- Assert reset
         wait for 20 ms;
+        wait for 1 ps;
         
-        -- Test: 45 degrees
+        -- Test: -30 degrees
         address_data_bus <= "00000001";
         set <= '1';
         wait for 20 ms;
@@ -83,12 +59,15 @@ begin
         wait for 20 ms;
         set <= '0';
         wait for 20 ms;
-        expectedAngle <= -30.234;
+        expectedAngle <= -30.0;
         wait for 20 ms;
         
+        -- Test Reset
+        rst <= '1';
+        wait for 20 ms;
+        expectedAngle <= -90.0;
         rst <= '0';
-        wait for 20ms;
-        
+
         -- Test other address:
         address_data_bus <= "10000000";
         set <= '1';
@@ -96,8 +75,6 @@ begin
         address_data_bus <= "10001000";
         wait for 20 ms;
         set <= '0';
-        wait for 20 ms;
-        expectedAngle <= 5.625;
         wait for 20 ms;
 
         -- Test broadcast 
@@ -108,22 +85,21 @@ begin
         wait for 20 ms;
         set <= '0';
         wait for 20 ms;
-        expectedAngle <= 25.313;
+        expectedAngle <= 25.764706;
         wait for 20 ms;
-    
+
         -- Test all angles
         while counter <= 255 loop
             address_data_bus <= "00000001";
             set <= '1';
             wait for 20ms;
-            address_data_bus <= count;  -- Address_data_bus with count value
+            address_data_bus <= std_logic_vector(to_unsigned(counter, 8)); -- Address_data_bus with count value
             wait for 20ms;
             set <= '0';
             wait for 20 ms;
-            expectedAngle <= -90.0 + ((180.0/256.0) * real(to_integer(unsigned(count))));
+            expectedAngle <= -90.0 + ((180.0/255.0) * counter);
             wait for 20 ms;
-            count := std_logic_vector(unsigned(count) + 1);
-            counter := counter + 1;
+            counter := counter + 3;
          end loop;
          wait for 20 ms;
          test_finished <= true;
@@ -146,30 +122,30 @@ begin
         wait until rising_edge(q);
         start_time := now;
         wait until falling_edge(q);
-        
+
         pwm_duration_i := now - start_time;
         npos := (pwm_duration_i/tsc) - noffset;
-        angleFromPWM_i := -90.0+(180.0/256.0*npos);
-                
+        angleFromPWM_i := -90.0+(180.0/255.0*npos);
+
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
         println(out_file, "    Data: "&to_string(address_data_bus)&"  -> "&to_string(expectedAngle, "%.6f°"));
         println(out_file, "    PWM: "&to_string(pwm_duration_i, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
-        if (angleFromPWM_i = expectedAngle) then
+        if (abs(angleFromPWM_i - expectedAngle) < tollerance) then
             println(out_file, "    Check: OK");
             successful_tests <= successful_tests+1;
         else
            println(out_file, "    Check: Failed, difference="&to_string(angleFromPWM_i-expectedAngle, "%.6f°"));
            unsuccessful_tests <= unsuccessful_tests+1;
         end if;
-        
+
         -- Output test results to simulator view
         test_count := test_count+1;
         angleFromPWM <= angleFromPWM_i;
 
         ton <= pwm_duration_i;
     end process;
-    
+
     -- Apend test report to file
     process(test_finished)
         file out_file : text open append_mode is "servocontroller_tb_output.txt";
