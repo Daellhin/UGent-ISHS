@@ -6,9 +6,9 @@ entity servo_clk is
            servo_clk : out STD_LOGIC);
 end servo_clk;
 
--- Servo clock generates a clk with period almost 3937nsns
--- F=8.192Mhz->T_in=122.0703125ns->T_out=122.07ns*18=2196ns
--- F=25.3860Mhz->T_in=39.37ns->T_out=39.37ns*100=3937ns
+-- Servo clock generates a clk with period almost 3937ns
+-- Old: F=8.192Mhz->T_in=122.0703125ns->T_out=122.07ns*18=2196ns
+-- New: F=25.3860Mhz->T_in=39.37ns->T_out=39.37ns*100=3937ns
 architecture Behavioral of servo_clk is
     signal locked : std_logic;
     signal IP_clk_s : std_logic;
