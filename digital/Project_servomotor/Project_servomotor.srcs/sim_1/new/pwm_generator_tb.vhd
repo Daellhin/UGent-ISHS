@@ -17,7 +17,7 @@ architecture Behavioral of pwm_generator_tb is
     signal q : STD_LOGIC; -- PWM
     
     signal Ton: time;
-    signal angleFromData: real := 0.0;
+    signal angleFromPreviousData: real := 0.0;
     signal angleFromPWM: real := 0.0;
     signal previousData : STD_LOGIC_VECTOR (7 downto 0);
     signal successful_tests : integer := 0;
@@ -39,6 +39,7 @@ begin
         variable data_file : std_logic_vector(7 downto 0);
     begin
         file_open(read_file, "Test_vectors.txt", read_mode);
+        wait for 0.1ms;
         
         while not endfile(read_file) loop
             readline(read_file, in_line);
@@ -64,7 +65,7 @@ begin
         variable pwm_duration_i : time;
         variable npos: integer;
         variable angleFromPWM_i: real;
-        variable angleFromData_i: real;
+        variable angleFromPreviousData_i: real;
     begin
         -- Measure and calulate values 
         wait until rising_edge(q);
@@ -74,24 +75,24 @@ begin
         pwm_duration_i := now - start_time;
         npos := (pwm_duration_i/SERVO_CLK_PERIOD) - N_OFFSET;
         angleFromPWM_i := angle_from_npos(npos);
-        angleFromData_i := angle_from_npos(to_integer(unsigned(previousData)));
+        angleFromPreviousData_i := angle_from_npos(to_integer(unsigned(previousData)));
         
         -- Output test results to file
         println(out_file, "Test "&to_string(test_count)&":");
-        println(out_file, "    Data: "&to_string(previousData)&"  -> "&to_string(angleFromData_i, "%.6f°"));
+        println(out_file, "    Data: "&to_string(previousData)&"  -> "&to_string(angleFromPreviousData_i, "%.6f°"));
         println(out_file, "    PWM: "&to_string(pwm_duration_i, ns)&" -> "&to_string(angleFromPWM_i, "%.6f°"));
-        if (abs(angleFromPWM_i - angleFromData_i) <= TOLLERANCE) then
+        if (abs(angleFromPWM_i - angleFromPreviousData_i) <= TOLLERANCE) then
             println(out_file, "    Check: OK");
             successful_tests <= successful_tests+1;
         else
-           println(out_file, "    Check: Failed, difference="&to_string(angleFromPWM_i-angleFromData_i, "%.6f°"));
+           println(out_file, "    Check: Failed, difference="&to_string(angleFromPWM_i-angleFromPreviousData_i, "%.6f°"));
            unsuccessful_tests <= unsuccessful_tests+1;
         end if;
         
         -- Output test results to simulator view
         test_count := test_count+1;
         angleFromPWM <= angleFromPWM_i;
-        angleFromData <= angleFromData_i;
+        angleFromPreviousData <= angleFromPreviousData_i;
         Ton <= pwm_duration_i;
     end process;
     

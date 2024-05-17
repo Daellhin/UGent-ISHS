@@ -9,5 +9,5 @@ package constants_package is
     constant CLK_PERIOD : time := 20ms;
     
     constant N_OFFSET: integer := 63;
-    constant COUNT_PERIOD: integer := CLK_PERIOD/SERVO_CLK_PERIOD;
+    constant COUNT_PERIOD: integer := (CLK_PERIOD/SERVO_CLK_PERIOD)-2;
 end package constants_package;

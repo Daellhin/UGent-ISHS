@@ -155,7 +155,6 @@ begin
             println(out_file, "Tests finished");
             println(out_file, "    Succesfull: "&to_string(successful_tests));
             println(out_file, "    Unsuccesfull: "&to_string(unsuccessful_tests));
-             println(out_file, ""&to_string(COUNT_PERIOD));
             std.env.stop;
         end if;
     end process;

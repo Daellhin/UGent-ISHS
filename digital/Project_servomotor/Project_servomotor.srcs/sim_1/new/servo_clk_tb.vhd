@@ -43,5 +43,14 @@ begin
         Tsc <= Tsc_i;
         test_count := test_count+1;
     end process;
+    
+        -- Apend test report to file
+    process
+        file out_file : text open append_mode is "servocontroller_tb_output.txt";
+    begin
+        wait for 1ms;
+        println(out_file, "");
+        std.env.stop;
+    end process;
 
 end Behavioral;

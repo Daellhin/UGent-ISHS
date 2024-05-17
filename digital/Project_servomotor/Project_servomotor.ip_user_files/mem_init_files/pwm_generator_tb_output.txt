@@ -1,48 +1,44 @@
 Test 0:
     Data: UUUUUUUU  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 Test 1:
     Data: 00000000  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 Test 2:
-    Data: 11111111  -> 89.296875°
-    PWM: 1748320 ns -> 89.296875°
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
     Check: OK
 Test 3:
     Data: 00000000  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 Test 4:
-    Data: 11111111  -> 89.296875°
-    PWM: 1748320 ns -> 89.296875°
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
     Check: OK
 Test 5:
     Data: 00000000  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 Test 6:
-    Data: 11111111  -> 89.296875°
-    PWM: 1748320 ns -> 89.296875°
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
     Check: OK
 Test 7:
     Data: 00000000  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 Test 8:
-    Data: 11111111  -> 89.296875°
-    PWM: 1748320 ns -> 89.296875°
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
     Check: OK
 Test 9:
     Data: 00000000  -> -90.000000°
-    PWM: 1248520 ns -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
     Check: OK
 
 Tests finished
     Succesfull: 10
     Unsuccesfull: 0
-
-Tests finished
-    Succesfull: 957
-    Unsuccesfull: 84

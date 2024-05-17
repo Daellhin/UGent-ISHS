@@ -8,7 +8,7 @@ library xil_defaultlib;
 use xil_defaultlib.constants_package.all;
 
 package utils_package is
-    procedure generate_clk(signal clk: out std_logic; constant period : in time);
+    procedure generate_clk(signal clk: out std_logic; constant period : in time; constant start_delay: in time:= 0ps);
     procedure println(file file_handle : text; constant string_to_print: in string);
     function angle_from_npos(constant npos: in integer) return real;
 end package utils_package;
@@ -16,9 +16,11 @@ end package utils_package;
 package body utils_package is
     procedure generate_clk(
         signal clk: out std_logic;
-        constant period : in time
+        constant period : in time;
+        constant start_delay: in time := 0ps
     ) is
     begin
+        wait for start_delay;
         loop
             clk <= '1';
             wait for period / 2;
