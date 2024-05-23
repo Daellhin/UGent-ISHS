@@ -9,7 +9,8 @@ use xil_defaultlib.constants_package.all;
 entity bus_reader_tb is
 end bus_reader_tb;
 
--- This testbench verifies the correct operation of the bus reader, using a procecess that simplifies the setting of signals
+-- This testbench verifies the correct operation of the bus reader, 
+        -- using a procecess that simplifies the setting of signals
 architecture Behavioral of bus_reader_tb is
     signal clk: STD_LOGIC;
     signal rst: STD_LOGIC;
@@ -84,6 +85,7 @@ begin
         wait for 17ms;
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000000", '0', '1', address_data_bus, set, rst); -- Reset
+        wait for 3 ms;
         wait for 20ms;
         
         -- Test 5: Correct address with no follow up data, preemption
