@@ -38,7 +38,23 @@ Test 9:
     Data: 00000000  -> -90.000000°
     PWM: 496314 ns -> -90.000000°
     Check: OK
-
-Tests finished
-    Succesfull: 10
-    Unsuccesfull: 0
+Test 10:
+    Data: 00000000  -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
+    Check: OK
+Test 11:
+    Data: 00000000  -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
+    Check: OK
+Test 12:
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
+    Check: OK
+Test 13:
+    Data: 00000000  -> -90.000000°
+    PWM: 496314 ns -> -90.000000°
+    Check: OK
+Test 14:
+    Data: 11111111  -> 90.000000°
+    PWM: 2505204 ns -> 90.000000°
+    Check: OK

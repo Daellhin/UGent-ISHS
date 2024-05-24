@@ -65,7 +65,7 @@ begin
         address_data_bus <= (others => '0');
         wait for 20.01 ms;  -- Extra 0.1ms, anders word bus data als adress gelezen
 
-        -- Test 1: Corect operation
+        -- Test 1: Correct operation
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000001", '1', '0', address_data_bus, set, rst); -- Set correct adress
         SetValuesForClockCycle("01010101", '1', '0', address_data_bus, set, rst); -- Set data
@@ -85,7 +85,7 @@ begin
         wait for 17ms;
         WhichTest <= WhichTest + 1;
         SetValuesForClockCycle("00000000", '0', '1', address_data_bus, set, rst); -- Reset
-        wait for 3 ms;
+        wait for 3 ms; -- Make the tests after this synchrounous again
         wait for 20ms;
         
         -- Test 5: Correct address with no follow up data, preemption

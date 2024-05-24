@@ -1,4 +1,4 @@
-set_property SRC_FILE_INFO {cfile:C:/Users/lorin/git/ISHS_2023_2024_team16_lorin_speybrouck_valerie_decloedt/digital/Project_servomotor/Project_servomotor.srcs/constrs_1/imports/constraint_file/Basys3_Master.xdc rfile:../../../Project_servomotor.srcs/constrs_1/imports/constraint_file/Basys3_Master.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:C:/Users/valer/Documents/GitHub/ISHS_2023_2024_team16_lorin_speybrouck_valerie_decloedt/digital/Project_servomotor/Project_servomotor.srcs/constrs_1/imports/constraint_file/Basys3_Master.xdc rfile:../../../Project_servomotor.srcs/constrs_1/imports/constraint_file/Basys3_Master.xdc id:1} [current_design]
 set_property src_info {type:XDC file:1 line:7 export:INPUT save:INPUT read:READ} [current_design]
 set_property PACKAGE_PIN W5 [get_ports {clk_100MHz}]
 set_property src_info {type:XDC file:1 line:14 export:INPUT save:INPUT read:READ} [current_design]
