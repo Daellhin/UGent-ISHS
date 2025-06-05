@@ -36,6 +36,8 @@ begin
         end if;
     end process;
     
+    
+    
     transitions: process(state, set, adressREG)
     begin
         read_adress <= '0';

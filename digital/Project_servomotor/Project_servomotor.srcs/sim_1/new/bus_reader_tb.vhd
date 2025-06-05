@@ -16,7 +16,7 @@ architecture Behavioral of bus_reader_tb is
     signal rst: STD_LOGIC;
     signal set: STD_LOGIC;
     signal address_data_bus: STD_LOGIC_VECTOR (7 downto 0); 
-    signal data: STD_LOGIC_VECTOR (7 downto 0); 
+    signal data: STD_LOGIC_VECTOR (7 downto 0);
     signal done: STD_LOGIC;
     signal WhichTest: integer := 0;
 

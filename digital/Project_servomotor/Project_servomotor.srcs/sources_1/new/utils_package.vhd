@@ -2,7 +2,6 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.numeric_std.all;
 use std.textio.all;
-use STD.TEXTIO.ALL;
 
 library xil_defaultlib;
 use xil_defaultlib.constants_package.all;
@@ -11,7 +10,7 @@ package utils_package is
     procedure generate_clk(signal clk: out std_logic; constant period : in time; constant start_delay: in time:= 0ps);
     procedure println(file file_handle : text; constant string_to_print: in string);
     function angle_from_npos(constant npos: in integer) return real;
-end package utils_package;
+end package;
 
 package body utils_package is
     procedure generate_clk(
@@ -27,7 +26,7 @@ package body utils_package is
             clk <= '0';
             wait for period / 2;
         end loop;
-    end generate_clk;
+    end procedure;
     
     procedure println(
         file file_handle: text;
@@ -37,13 +36,12 @@ package body utils_package is
     begin
         write(row, string_to_print);
         writeline(file_handle,row);
-    end println;
+    end procedure;
     
     function angle_from_npos(
         constant npos: in integer
     ) return real is
     begin
         return -90.0+(180.0/255.0*npos);
-    end angle_from_npos;
-    
-end package body utils_package;
+    end function;
+end package body;
